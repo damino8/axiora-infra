@@ -1,0 +1,37 @@
+2026-11-29T22:52:22Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T22:52:22Z	INFO	[checks-client] Need to update the checks bundle
+2026-11-29T22:52:22Z	INFO	[checks-client] Downloading the checks bundle...
+234.57 KiB / 234.57 KiB [--------------------------------------------------------->] 100.00% ? p/s ?234.57 KiB / 234.57 KiB [-----------------------------------------------] 100.00% 4.81 MiB p/s 200ms2026-11-29T22:52:23Z	INFO	[terraform scanner] Scanning root module	file_path="infra/terraform"
+2026-11-29T22:52:24Z	INFO	Detected config files	num=11
+
+Report Summary
+
+┌───────────────────────────┬────────────┬───────────────────┐
+│          Target           │    Type    │ Misconfigurations │
+├───────────────────────────┼────────────┼───────────────────┤
+│ Dockerfile                │ dockerfile │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ infra/terraform           │ terraform  │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/deployment.yaml       │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/hpa.yaml              │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/ingress.yaml          │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/queue/api.yaml        │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/queue/keda.yaml       │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/queue/redis.yaml      │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/queue/worker.yaml     │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/service.yaml          │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ services/queue/Dockerfile │ dockerfile │         0         │
+└───────────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+

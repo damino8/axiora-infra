@@ -11,6 +11,11 @@ spec:
     metadata:
       labels: { app: queue-api }
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile: { type: RuntimeDefault }
       containers:
         - name: api
           image: axiora-queue:local
@@ -28,7 +33,10 @@ spec:
             requests: { cpu: 50m, memory: 64Mi }
             limits: { cpu: 250m, memory: 256Mi }
           securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
+            seccompProfile: { type: RuntimeDefault }
             capabilities:
               drop: ["ALL"]
 ---

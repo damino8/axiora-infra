@@ -1,107 +1,313 @@
-Scan config files for misconfigurations
+2026-11-29T22:45:11Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T22:45:11Z	INFO	[checks-client] Need to update the checks bundle
+2026-11-29T22:45:11Z	INFO	[checks-client] Downloading the checks bundle...
+207.25 KiB / 234.57 KiB [---------------------------------------------------->______] 88.35% ? p/s ?234.57 KiB / 234.57 KiB [-----------------------------------------------] 100.00% 1.79 MiB p/s 300ms2026-11-29T22:45:14Z	INFO	[terraform scanner] Scanning root module	file_path="infra/terraform"
+2026-11-29T22:45:14Z	INFO	Detected config files	num=11
 
-2026-11-29T22:44:27Z	FATAL	Fatal error	multiple targets cannot be specified
-Usage:
-  trivy config [flags] DIR
+Report Summary
 
-Aliases:
-  config, conf
+┌───────────────────────────┬────────────┬───────────────────┐
+│          Target           │    Type    │ Misconfigurations │
+├───────────────────────────┼────────────┼───────────────────┤
+│ Dockerfile                │ dockerfile │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ infra/terraform           │ terraform  │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/deployment.yaml       │ kubernetes │         2         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/hpa.yaml              │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/ingress.yaml          │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/queue/api.yaml        │ kubernetes │         4         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/queue/keda.yaml       │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/queue/redis.yaml      │ kubernetes │         2         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/queue/worker.yaml     │ kubernetes │         4         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ k8s/service.yaml          │ kubernetes │         0         │
+├───────────────────────────┼────────────┼───────────────────┤
+│ services/queue/Dockerfile │ dockerfile │         0         │
+└───────────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
 
-Cache Flags
-      --cache-backend string   [EXPERIMENTAL] cache backend (e.g. redis://localhost:6379) (default "memory")
-      --cache-ttl duration     cache TTL when using Redis as cache backend
-      --redis-ca string        Redis CA file location, if using Redis as cache backend
-      --redis-cert string      Redis certificate file location, if using Redis as cache backend
-      --redis-key string       Redis key file location, if using Redis as cache backend
-      --redis-tls              enable Redis TLS with public certificates, if using Redis as cache backend
 
-Misconfiguration Flags
-      --ansible-extra-vars strings        set additional variables as key=value or @file (YAML/JSON)
-      --ansible-inventory strings         specify inventory host path or a comma-separated host list
-      --ansible-playbook strings          specify playbook file path(s) to scan
-      --cf-params strings                 specify paths to override the CloudFormation parameters files
-      --checks-bundle-repository string   OCI registry URL to retrieve checks bundle from (default "mirror.gcr.io/aquasec/trivy-checks:2")
-      --config-file-schemas strings       specify paths to JSON configuration file schemas to determine that a file matches some configuration and pass the schema to Rego checks for type checking
-      --helm-api-versions strings         Available API versions used for Capabilities.APIVersions. This flag is the same as the api-versions flag of the helm template command. (can specify multiple or separate values with commas: policy/v1/PodDisruptionBudget,apps/v1/Deployment)
-      --helm-kube-version string          Kubernetes version used for Capabilities.KubeVersion. This flag is the same as the kube-version flag of the helm template command.
-      --helm-set strings                  specify Helm values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)
-      --helm-set-file strings             specify Helm values from respective files specified via the command line (can specify multiple or separate values with commas: key1=path1,key2=path2)
-      --helm-set-string strings           specify Helm string values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)
-      --helm-values strings               specify paths to override the Helm values.yaml files
-      --include-non-failures              include successes, available with '--scanners misconfig'
-      --misconfig-scanners strings        comma-separated list of misconfig scanners to use for misconfiguration scanning (default [azure-arm,cloudformation,dockerfile,helm,kubernetes,terraform,terraformplan-json,terraformplan-snapshot,ansible])
-      --raw-config-scanners strings       specify the types of scanners that will also scan raw configurations. For example, scanners will scan a non-adapted configuration into a shared state (allowed values: terraform)
-      --render-cause strings              specify configuration types for which the rendered causes will be shown in the table report (allowed values: terraform,ansible)
-      --tf-exclude-downloaded-modules     exclude misconfigurations for downloaded terraform modules
-      --tf-vars strings                   specify paths to override the Terraform tfvars files
+k8s/deployment.yaml (kubernetes)
+================================
+Tests: 39 (SUCCESSES: 37, FAILURES: 2)
+Failures: 2 (MEDIUM: 1, HIGH: 1, CRITICAL: 0)
 
-Module Flags
-      --enable-modules strings   [EXPERIMENTAL] module names to enable
-      --module-dir string        specify the directory of the WASM modules to load (default "/root/.trivy/modules")
+KSV-0014 (HIGH): Container 'web' of Deployment 'axiora-web' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
 
-Registry Flags
-      --password strings        password. Comma-separated passwords allowed. TRIVY_PASSWORD should be used for security reasons.
-      --password-stdin          password from stdin. Comma-separated passwords are not supported.
-      --registry-token string   registry token
-      --username strings        username. Comma-separated usernames allowed.
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────
+ k8s/deployment.yaml:26-53
+────────────────────────────────────────
+  26 ┌         - name: web
+  27 │           image: axiora-web:local
+  28 │           imagePullPolicy: Never
+  29 │           ports:
+  30 │             - containerPort: 8080
+  31 │           readinessProbe:
+  32 │             httpGet:
+  33 │               path: /
+  34 └               port: 8080
+  ..   
+────────────────────────────────────────
 
-Rego Flags
-      --check-namespaces strings    Rego namespaces
-      --config-check strings        specify the paths to the Rego check files or to the directories containing them, applying config files
-      --config-data strings         specify paths from which data for the Rego checks will be recursively loaded
-      --include-deprecated-checks   include deprecated checks
-      --rego-error-limit int        maximum number of compile errors allowed during Rego policy evaluation (default 10)
-      --skip-check-update           skip fetching rego check updates
-      --trace-rego                  enable more verbose trace output for custom queries
 
-Kubernetes Flags
-      --k8s-version string   specify k8s version to validate outdated APIs against (example: 1.21.0)
+KSV-0104 (MEDIUM): container "web" of deployment "axiora-web" in "default" namespace should specify a seccomp profile
+════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
 
-Report Flags
-      --compliance string          compliance report to generate
-      --exit-code int              specify exit code when any security issues are found
-  -f, --format string              format
-                                   Allowed values:
-                                     - table
-                                     - json
-                                     - template
-                                     - sarif
-                                     - cyclonedx
-                                     - spdx
-                                     - spdx-json
-                                     - github
-                                     - cosign-vuln
-                                    (default "table")
-      --ignore-policy string       specify the Rego file path to evaluate each vulnerability
-      --ignorefile string          specify .trivyignore file (empty string disables loading) (default ".trivyignore")
-  -o, --output string              output file name
-      --output-plugin-arg string   [EXPERIMENTAL] output plugin arguments
-      --report string              specify a compliance report format for the output (allowed values: all,summary) (default "all")
-  -s, --severity strings           severities of security issues to be displayed
-                                   Allowed values:
-                                     - UNKNOWN
-                                     - LOW
-                                     - MEDIUM
-                                     - HIGH
-                                     - CRITICAL
-                                    (default [UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL])
-      --table-mode strings         [EXPERIMENTAL] tables that will be displayed in 'table' format (allowed values: summary,detailed) (default [summary,detailed])
-  -t, --template string            output template (file path must have .tpl extension)
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────
+ k8s/deployment.yaml:26-53
+────────────────────────────────────────
+  26 ┌         - name: web
+  27 │           image: axiora-web:local
+  28 │           imagePullPolicy: Never
+  29 │           ports:
+  30 │             - containerPort: 8080
+  31 │           readinessProbe:
+  32 │             httpGet:
+  33 │               path: /
+  34 └               port: 8080
+  ..   
+────────────────────────────────────────
 
-Scan Flags
-      --disable-telemetry       disable sending anonymous usage data to Aqua
-      --file-patterns strings   specify config file patterns
-      --skip-dirs strings       specify the directories or glob patterns to skip
-      --skip-files strings      specify the files or glob patterns to skip
-      --skip-version-check      suppress notices about version updates and Trivy announcements
 
-Global Flags:
-      --cacert string             Path to PEM-encoded CA certificate file
-      --cache-dir string          cache directory (default "/root/.cache/trivy")
-  -c, --config string             config path (empty string disables loading) (default "trivy.yaml")
-  -d, --debug                     debug mode
-      --generate-default-config   write the default config to trivy-default.yaml
-      --insecure                  allow insecure server connections
-  -q, --quiet                     suppress progress bar and log output
-      --timeout duration          timeout (default 5m0s)
-  -v, --version                   show version
+
+k8s/queue/api.yaml (kubernetes)
+===============================
+Tests: 43 (SUCCESSES: 39, FAILURES: 4)
+Failures: 4 (MEDIUM: 2, HIGH: 2, CRITICAL: 0)
+
+KSV-0012 (MEDIUM): Container 'api' of Deployment 'queue-api' should set 'securityContext.runAsNonRoot' to true
+════════════════════════════════════════
+Force the running image to run as a non-root user to ensure least privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0012
+────────────────────────────────────────
+ k8s/queue/api.yaml:15-33
+────────────────────────────────────────
+  15 ┌         - name: api
+  16 │           image: axiora-queue:local
+  17 │           imagePullPolicy: Never
+  18 │           command: ["node", "api.js"]
+  19 │           env:
+  20 │             - { name: REDIS_URL, value: "redis://redis:6379" }
+  21 │             - { name: QUOTA, value: "20" }
+  22 │           ports:
+  23 └             - containerPort: 4000
+  ..   
+────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'api' of Deployment 'queue-api' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────
+ k8s/queue/api.yaml:15-33
+────────────────────────────────────────
+  15 ┌         - name: api
+  16 │           image: axiora-queue:local
+  17 │           imagePullPolicy: Never
+  18 │           command: ["node", "api.js"]
+  19 │           env:
+  20 │             - { name: REDIS_URL, value: "redis://redis:6379" }
+  21 │             - { name: QUOTA, value: "20" }
+  22 │           ports:
+  23 └             - containerPort: 4000
+  ..   
+────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "api" of deployment "queue-api" in "axiora" namespace should specify a seccomp profile
+════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────
+ k8s/queue/api.yaml:15-33
+────────────────────────────────────────
+  15 ┌         - name: api
+  16 │           image: axiora-queue:local
+  17 │           imagePullPolicy: Never
+  18 │           command: ["node", "api.js"]
+  19 │           env:
+  20 │             - { name: REDIS_URL, value: "redis://redis:6379" }
+  21 │             - { name: QUOTA, value: "20" }
+  22 │           ports:
+  23 └             - containerPort: 4000
+  ..   
+────────────────────────────────────────
+
+
+KSV-0118 (HIGH): deployment queue-api in axiora namespace is using the default security context, which allows root privileges
+════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+────────────────────────────────────────
+ k8s/queue/api.yaml:13-33
+────────────────────────────────────────
+  13 ┌     spec:
+  14 │       containers:
+  15 │         - name: api
+  16 │           image: axiora-queue:local
+  17 │           imagePullPolicy: Never
+  18 │           command: ["node", "api.js"]
+  19 │           env:
+  20 │             - { name: REDIS_URL, value: "redis://redis:6379" }
+  21 └             - { name: QUOTA, value: "20" }
+  ..   
+────────────────────────────────────────
+
+
+
+k8s/queue/redis.yaml (kubernetes)
+=================================
+Tests: 41 (SUCCESSES: 39, FAILURES: 2)
+Failures: 2 (MEDIUM: 1, HIGH: 1, CRITICAL: 0)
+
+KSV-0014 (HIGH): Container 'redis' of Deployment 'redis' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────
+ k8s/queue/redis.yaml:19-34
+────────────────────────────────────────
+  19 ┌         - name: redis
+  20 │           image: redis:7-alpine
+  21 │           args: ["--save", "", "--appendonly", "no"]
+  22 │           ports:
+  23 │             - containerPort: 6379
+  24 │           readinessProbe:
+  25 │             exec:
+  26 │               command: ["redis-cli", "ping"]
+  27 └             periodSeconds: 5
+  ..   
+────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "redis" of deployment "redis" in "axiora" namespace should specify a seccomp profile
+════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────
+ k8s/queue/redis.yaml:19-34
+────────────────────────────────────────
+  19 ┌         - name: redis
+  20 │           image: redis:7-alpine
+  21 │           args: ["--save", "", "--appendonly", "no"]
+  22 │           ports:
+  23 │             - containerPort: 6379
+  24 │           readinessProbe:
+  25 │             exec:
+  26 │               command: ["redis-cli", "ping"]
+  27 └             periodSeconds: 5
+  ..   
+────────────────────────────────────────
+
+
+
+k8s/queue/worker.yaml (kubernetes)
+==================================
+Tests: 39 (SUCCESSES: 35, FAILURES: 4)
+Failures: 4 (MEDIUM: 2, HIGH: 2, CRITICAL: 0)
+
+KSV-0012 (MEDIUM): Container 'worker' of Deployment 'queue-worker' should set 'securityContext.runAsNonRoot' to true
+════════════════════════════════════════
+Force the running image to run as a non-root user to ensure least privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0012
+────────────────────────────────────────
+ k8s/queue/worker.yaml:15-29
+────────────────────────────────────────
+  15 ┌         - name: worker
+  16 │           image: axiora-queue:local
+  17 │           imagePullPolicy: Never
+  18 │           command: ["node", "worker.js"]
+  19 │           env:
+  20 │             - { name: REDIS_URL, value: "redis://redis:6379" }
+  21 │             - { name: WORK_MS, value: "3000" }
+  22 │             - { name: FAIL_RATE, value: "0.2" }
+  23 └           resources:
+  ..   
+────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'worker' of Deployment 'queue-worker' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────
+ k8s/queue/worker.yaml:15-29
+────────────────────────────────────────
+  15 ┌         - name: worker
+  16 │           image: axiora-queue:local
+  17 │           imagePullPolicy: Never
+  18 │           command: ["node", "worker.js"]
+  19 │           env:
+  20 │             - { name: REDIS_URL, value: "redis://redis:6379" }
+  21 │             - { name: WORK_MS, value: "3000" }
+  22 │             - { name: FAIL_RATE, value: "0.2" }
+  23 └           resources:
+  ..   
+────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "worker" of deployment "queue-worker" in "axiora" namespace should specify a seccomp profile
+════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────
+ k8s/queue/worker.yaml:15-29
+────────────────────────────────────────
+  15 ┌         - name: worker
+  16 │           image: axiora-queue:local
+  17 │           imagePullPolicy: Never
+  18 │           command: ["node", "worker.js"]
+  19 │           env:
+  20 │             - { name: REDIS_URL, value: "redis://redis:6379" }
+  21 │             - { name: WORK_MS, value: "3000" }
+  22 │             - { name: FAIL_RATE, value: "0.2" }
+  23 └           resources:
+  ..   
+────────────────────────────────────────
+
+
+KSV-0118 (HIGH): deployment queue-worker in axiora namespace is using the default security context, which allows root privileges
+════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+────────────────────────────────────────
+ k8s/queue/worker.yaml:13-29
+────────────────────────────────────────
+  13 ┌     spec:
+  14 │       containers:
+  15 │         - name: worker
+  16 │           image: axiora-queue:local
+  17 │           imagePullPolicy: Never
+  18 │           command: ["node", "worker.js"]
+  19 │           env:
+  20 │             - { name: REDIS_URL, value: "redis://redis:6379" }
+  21 └             - { name: WORK_MS, value: "3000" }
+  ..   
+────────────────────────────────────────
+
+

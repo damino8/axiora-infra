@@ -48,6 +48,26 @@ resource "kubernetes_deployment" "web" {
         labels = { app = "axiora-web" }
       }
       spec {
+        security_context {
+          run_as_non_root = true
+          run_as_user     = 101
+          run_as_group    = 101
+          seccomp_profile {
+            type = "RuntimeDefault"
+          }
+        }
+        volume {
+          name = "tmp"
+          empty_dir {}
+        }
+        volume {
+          name = "cache"
+          empty_dir {}
+        }
+        volume {
+          name = "run"
+          empty_dir {}
+        }
         container {
           name              = "web"
           image             = var.image
@@ -66,6 +86,29 @@ resource "kubernetes_deployment" "web" {
           resources {
             requests = { cpu = "50m", memory = "64Mi" }
             limits   = { cpu = "250m", memory = "256Mi" }
+          }
+          security_context {
+            run_as_non_root            = true
+            read_only_root_filesystem  = true
+            allow_privilege_escalation = false
+            seccomp_profile {
+              type = "RuntimeDefault"
+            }
+            capabilities {
+              drop = ["ALL"]
+            }
+          }
+          volume_mount {
+            name       = "tmp"
+            mount_path = "/tmp"
+          }
+          volume_mount {
+            name       = "cache"
+            mount_path = "/var/cache/nginx"
+          }
+          volume_mount {
+            name       = "run"
+            mount_path = "/var/run"
           }
         }
       }
