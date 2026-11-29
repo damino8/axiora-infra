@@ -24,17 +24,24 @@ Auteur : Amine Allah Ameur
 
 ```mermaid
 flowchart LR
-  U[Client] --> I[Ingress Traefik]
-  I --> W[web : Nginx + SPA<br/>HPA 2 à 6]
+  subgraph Livraison
+    GH[GitHub Actions] --> G[GHCR]
+    TF[Terraform]
+  end
+  subgraph Cluster[Cluster Kubernetes]
+    I[Ingress Traefik] --> W[web : Nginx + SPA<br/>HPA 2 à 6]
+    I --> A[queue-api<br/>validation, quotas]
+    A --> R[(Redis)]
+    R --> K[workers<br/>KEDA 1 à 8]
+    M[Prometheus / Grafana]
+  end
+  U[Client] --> I
   W --> S[(Supabase)]
   S --> O[API OpenAI]
-  I -.-> A[queue-api<br/>validation, quotas]
-  A --> R[(Redis)]
-  R --> K[workers<br/>KEDA 1 à 8]
-  GH[GitHub Actions] --> G[GHCR]
-  TF[Terraform] --> I
-  M[Prometheus / Grafana] -.-> W
-  M -.-> K
+  TF -. déploie .-> Cluster
+  G -. image .-> Cluster
+  M -. métriques .-> W
+  M -. métriques .-> K
 ```
 
 Le frontend est sans état et peut être répliqué librement. Les tâches IA, longues et coûteuses, ne passent pas par le chemin de requête du site : l'API de file valide la demande, applique le quota de l'utilisateur et l'enfile, puis des workers la traitent à leur rythme.
