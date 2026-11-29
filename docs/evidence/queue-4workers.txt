@@ -1,0 +1,1 @@
+workers=4 jobs=40 acceptation_API=0s traitement_total=59s stats={"queued":0,"done":40,"failed":0,"retries":16}

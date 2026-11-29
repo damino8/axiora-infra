@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue-api
+  namespace: axiora
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: queue-api }
+  template:
+    metadata:
+      labels: { app: queue-api }
+    spec:
+      containers:
+        - name: api
+          image: axiora-queue:local
+          imagePullPolicy: Never
+          command: ["node", "api.js"]
+          env:
+            - { name: REDIS_URL, value: "redis://redis:6379" }
+            - { name: QUOTA, value: "20" }
+          ports:
+            - containerPort: 4000
+          readinessProbe:
+            httpGet: { path: /health, port: 4000 }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: queue-api
+  namespace: axiora
+spec:
+  selector: { app: queue-api }
+  ports:
+    - port: 4000
+      targetPort: 4000

@@ -1,0 +1,15 @@
+.git
+.github
+.agents
+.security-tools
+.tmp
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+*.log
+Dockerfile*
+docker-compose*.yml
+docs

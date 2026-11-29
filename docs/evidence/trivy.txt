@@ -1,0 +1,2 @@
+2026-11-23T22:35:06Z	FATAL	Fatal error	run error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from mirror.gcr.io/aquasec/trivy-db:2: oci download error: copy error: context canceled
+Scan Trivy du 2026-11-23 : image axiora-web:local, filtre HIGH/CRITICAL

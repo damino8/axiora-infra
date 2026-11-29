@@ -1,0 +1,2 @@
+NAME           SCALETARGETKIND      SCALETARGETNAME   MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS   AGE
+queue-worker   apps/v1.Deployment   queue-worker      1     8     True    False    False      False    redis                        10h

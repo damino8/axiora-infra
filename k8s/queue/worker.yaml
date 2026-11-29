@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue-worker
+  namespace: axiora
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: queue-worker }
+  template:
+    metadata:
+      labels: { app: queue-worker }
+    spec:
+      containers:
+        - name: worker
+          image: axiora-queue:local
+          imagePullPolicy: Never
+          command: ["node", "worker.js"]
+          env:
+            - { name: REDIS_URL, value: "redis://redis:6379" }
+            - { name: WORK_MS, value: "3000" }
+            - { name: FAIL_RATE, value: "0.2" }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

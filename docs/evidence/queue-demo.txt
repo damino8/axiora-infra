@@ -1,0 +1,5 @@
+Génération simulée (3 s par job, 20 % d'échecs, 3 tentatives, backoff exponentiel) : aucun appel OpenAI.
+Test A/B : voir queue-1worker.txt et queue-4workers.txt
+Test C (quota 20/jour/utilisateur) : 20 x 202 puis 5 x 429
+Test D (suppression des workers) : 4 pods recréés en ~5 s, file conservée dans Redis
+Limite : un job en cours au moment de la suppression peut rester en "processing" (pas d'accusé de réception).

@@ -1,0 +1,16 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: queue-worker
+  namespace: axiora
+spec:
+  scaleTargetRef:
+    name: queue-worker
+  minReplicaCount: 1
+  maxReplicaCount: 8
+  triggers:
+    - type: redis
+      metadata:
+        address: redis.axiora.svc.cluster.local:6379
+        listName: queue
+        listLength: "5"
