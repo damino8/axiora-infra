@@ -94,6 +94,16 @@ Le gain est d'un facteur 2,9 et non 4 : les reprises avec backoff et la dernièr
 
 Le quota par utilisateur (20 demandes par jour) renvoie HTTP 429 à partir de la 21e demande. KEDA fait varier les workers de 1 à 8 (seuil : 5 tâches en attente par worker) et les ramène à 1 quand la file est vide.
 
+## Captures
+
+| Cluster | Autoscaling HPA |
+|---|---|
+| ![Cluster](docs/screenshots/cluster.png) | ![HPA](docs/screenshots/hpa.png) |
+
+| Autoscaling KEDA | Supervision |
+|---|---|
+| ![KEDA](docs/screenshots/keda.png) | ![Grafana](docs/screenshots/grafana.png) |
+
 ## Reproduire
 
 Prérequis : Docker, `k3d`, `kubectl`, `helm`, `terraform`.
