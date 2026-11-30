@@ -1,0 +1,3 @@
+APRES correctif : jeton HMAC obligatoire, userId pris dans le jeton
+sans jeton / jeton falsifie / corps trop gros : voir resultats ci-dessus (401, 401, 413)
+quota contourne par changement de userId : impossible, l'identite vient du jeton signe

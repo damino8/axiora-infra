@@ -24,6 +24,9 @@ spec:
           env:
             - { name: REDIS_URL, value: "redis://redis:6379" }
             - { name: QUOTA, value: "20" }
+            - name: AUTH_SECRET
+              valueFrom:
+                secretKeyRef: { name: queue-auth, key: AUTH_SECRET }
           ports:
             - containerPort: 4000
           readinessProbe:
