@@ -1,3 +1,7 @@
-APRES correctif : jeton HMAC obligatoire, userId pris dans le jeton
-sans jeton / jeton falsifie / corps trop gros : voir resultats ci-dessus (401, 401, 413)
-quota contourne par changement de userId : impossible, l'identite vient du jeton signe
+APRES correctif (jeton HMAC obligatoire, identite prise dans le jeton)
+sans jeton                         : 401
+jeton falsifie                     : 401
+userId du corps ignore, jeton OK   : 202
+25 requetes, meme jeton            : 19 x 202 puis 6 x 429
+corps de 5 Ko                      : 413
+AVANT : 25 requetes avec 25 userId differents = 25 x 202 (quota contourne)
