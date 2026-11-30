@@ -1,0 +1,5 @@
+NAME                     POD-SELECTOR     AGE
+allow-ingress-to-web     app=axiora-web   27s
+allow-redis-from-queue   app=redis        27s
+allow-to-queue-api       app=queue-api    27s
+default-deny-ingress     <none>           27s
