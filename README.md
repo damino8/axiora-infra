@@ -145,6 +145,7 @@ k6 run loadtest/web.js
 - Aucun secret dans le dépôt ni dans l'image. Seules des valeurs publiques sont compilées dans le bundle frontend ; une recherche de motifs de clés dans l'image publiée ne retourne rien.
 - Les clés OpenAI, Paddle et la clé `service_role` n'existent que côté serveur.
 - Conteneurs sans privilèges, capacités Linux supprimées, limites de CPU et de mémoire.
+- Durcissement des pods : Trivy config signalait 12 problèmes (6 HIGH, 6 MEDIUM) sur les manifestes ; après ajout de `readOnlyRootFilesystem`, `seccompProfile: RuntimeDefault`, `runAsNonRoot` et suppression des capacités, le scan n'en signale plus. Vérifié : écriture refusée sur le système de fichiers racine. Rapports dans `docs/evidence/security/`.
 - Le pipeline exécute les tests, un audit des dépendances de production et l'analyse Trivy avant toute publication d'image.
 
 ## Limites connues
