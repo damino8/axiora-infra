@@ -1,5 +1,16 @@
+=== Pod sans label autorisé (doit être BLOQUÉ) ===
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+exit=1
+pod "nettest-bloque" deleted from axiora namespace
+=== Pod avec label queue-api (doit être AUTORISÉ) ===
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+redis (10.43.216.78:6379) open
+exit=0
+pod "nettest-ok" deleted from axiora namespace
 NAME                     POD-SELECTOR     AGE
-allow-ingress-to-web     app=axiora-web   27s
-allow-redis-from-queue   app=redis        27s
-allow-to-queue-api       app=queue-api    27s
-default-deny-ingress     <none>           27s
+allow-ingress-to-web     app=axiora-web   92s
+allow-redis-from-queue   app=redis        92s
+allow-to-queue-api       app=queue-api    92s
+default-deny-ingress     <none>           92s
