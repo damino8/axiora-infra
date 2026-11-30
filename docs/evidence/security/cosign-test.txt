@@ -1,10 +1,9 @@
-=== Image signee : verification reussie ===
+=== Image signee (digest de 1.0) : verification reussie ===
 
 Verification for localhost:5001/axiora-queue:1.0 --
 The following checks were performed on each of these signatures:
   - The cosign claims were validated
-  - Existence of the claims in the transparency log was verified offline
-=== Image non signee : verification refusee ===
-
-Verification for localhost:5001/axiora-queue:non-signee --
-The following checks were performed on each of these signatures:
+=== Image au contenu different, non signee : doit etre refusee ===
+Error: no signatures found
+error during command execution: no signatures found
+Note : un tag supplementaire sur le meme digest herite de la signature (la signature porte sur le digest).
